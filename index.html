@@ -3481,11 +3481,90 @@
             if (badge) badge.innerText = `Điểm: 0/${QUIZ_DATA.length}`;
         }
 
+        // Khởi tạo sẵn bài làm thực tế của 4 Nhóm học sinh (Lớp 8A1 - Trường THCS Bình Dương) nếu trình duyệt chưa có dữ liệu
+        function initDefaultStudentWork() {
+            if (localStorage.getItem('student_work_seeded_v1') === 'true') return;
+
+            const DEFAULT_STUDENT_WORK = {
+                1: {
+                    members: "Nguyễn Minh Anh (Trạm trưởng), Trần Gia Huy (Thư ký), Lê Thảo Vy, Phạm Quốc Bảo — Lớp 8A1 (THCS Bình Dương)",
+                    submittedAt: "08:35 (Tiết 2 • THCS Bình Dương)",
+                    findings: {
+                        p1: "Năm 1840, thực dân Anh lấy cớ nhà Thanh tịch thu và thiêu hủy thuốc phiện ở Quảng Châu để phát động Chiến tranh Thuốc phiện (1840 - 1842). Thua trận, nhà Thanh buộc phải ký Hiệp ước Nam Kinh (1842): cắt nhượng Hồng Kông cho Anh, mở 5 cửa biển cho thương nhân phương Tây tự do buôn bán và bồi thường chiến phí rất nặng. Đây là mốc mở đầu quá trình xâu xé Trung Quốc.",
+                        p2: "Qua khảo sát Lược đồ Hình 14.1 (Tab 1), nhóm xác định rõ phạm vi chiếm đóng của các đế quốc: Đức chiếm bán đảo Sơn Đông; Anh khống chế toàn bộ lưu vực sông Dương Tử (Trường Giang) trù phú; Pháp chiếm khu vực phía Nam gồm Vân Nam, Quảng Tây, Quảng Đông; Nga chiếm vùng Đông Bắc (Mãn Châu) còn Nhật chiếm Phúc Kiến và bán đảo Liêu Đông.",
+                        p3: "Trước sự xâm lược tàn bạo, nông dân Trung Quốc nổi dậy trong phong trào Nghĩa Hòa đoàn (1899 - 1901) với tinh thần chống đế quốc mạnh mẽ. Liên quân 8 nước (và tổng cộng 11 nước ký hòa ước) đã kéo vào Bắc Kinh đàn áp đẫm máu, ép triều đình Mãn Thanh ký Hiệp ước Tân Sửu (1901), bồi thường 450 triệu lạng bạc và cho quân nước ngoài đóng quân từ Bắc Kinh ra biển, biến Trung Quốc thành nước nửa phong kiến, nửa thuộc địa."
+                    },
+                    conclusion: "Từ một đế chế phong kiến rộng lớn, do triều đình Mãn Thanh bảo thủ, bế quan tỏa cảng và nhu nhược đầu hàng, Trung Quốc đã bị các nước đế quốc xâu xé từng phần và chính thức biến thành nước 'nửa phong kiến, nửa thuộc địa' sau Hiệp ước Tân Sửu (1901).",
+                    notes: "Theo thảo luận của nhóm, các nước đế quốc chọn 'xâu xé từng phần' vì Trung Quốc quá rộng lớn và đông dân, không một nước đế quốc đơn lẻ nào đủ sức một mình nuốt trọn mà không gây xung đột với các nước khác. Do vậy, chúng thỏa hiệp chia nhau 'phạm vi ảnh hưởng' để cùng bóc lột và dùng triều đình Mãn Thanh làm tay sai cai trị nhân dân Trung Quốc."
+                },
+                2: {
+                    members: "Võ Hoàng Nam (Trạm trưởng), Nguyễn Ngọc Hân (Thư ký), Đỗ Minh Khôi, Bùi Khánh Linh — Lớp 8A1 (THCS Bình Dương)",
+                    submittedAt: "08:37 (Tiết 2 • THCS Bình Dương)",
+                    findings: {
+                        p1: "Tháng 8/1905, Tôn Trung Sơn thành lập Trung Quốc Đồng minh hội — chính đảng cách mạng đầu tiên của giai cấp tư sản Trung Quốc. Ông đề ra học thuyết Tam Dân gồm 3 nội dung cốt lõi: 'Dân tộc độc lập, Dân quyền tự do, Dân sinh hạnh phúc' với mục tiêu đánh đổ triều đình Mãn Thanh, khôi phục Trung Hoa và lập chế độ cộng hòa.",
+                        p2: "Châm ngòi từ sắc lệnh 'Quốc hữu hóa đường sắt' (5/1911) bán quyền lợi dân tộc cho đế quốc, ngày 10/10/1911 Đồng minh hội phát động khởi nghĩa thắng lợi ở Vũ Xương, nhanh chóng lan rộng ra 14 tỉnh miền Nam và miền Trung. Cuối tháng 12/1911, nước Trung Hoa Dân quốc thành lập tại Nam Kinh và Tôn Trung Sơn nhậm chức Đại Tổng thống lâm thời.",
+                        p3: "Do giai cấp tư sản còn non yếu, tháng 2/1912 sau khi vua Thanh Phổ Nghi thoái vị, Tôn Trung Sơn buộc phải nhường chức Tổng thống cho Viên Thế Khải — đại diện thế lực quân phiệt phong kiến. Vì vậy Cách mạng Tân Hợi mang tính chất cách mạng dân chủ tư sản nhưng không triệt để: chưa xóa bỏ tận gốc giai cấp địa chủ phong kiến, chưa chia ruộng đất cho nông dân và không dám chống lại các nước đế quốc."
+                    },
+                    conclusion: "Cách mạng Tân Hợi (1911) đã lật đổ chế độ quân chủ chuyên chế tồn tại hơn 2.000 năm ở Trung Quốc, mở đường cho chủ nghĩa tư bản phát triển và cổ vũ phong trào giải phóng dân tộc ở châu Á (trong đó có Việt Nam), dù vẫn còn hạn chế là chưa triệt để.",
+                    notes: "Nhóm kết luận Cách mạng Tân Hợi 'không triệt để' vì ba lý do lớn: (1) Thỏa hiệp, trao thành quả cách mạng cho trùm quân phiệt Viên Thế Khải; (2) Chưa giải quyết vấn đề ruộng đất cho hàng trăm triệu nông dân nghèo; (3) Không dám công khai đánh đuổi các nước đế quốc đang xâu xé đất nước."
+                },
+                3: {
+                    members: "Trương Bảo Ngọc (Trạm trưởng), Huỳnh Tấn Phát (Thư ký), Phan Gia Hân, Ngô Đức Anh — Lớp 8A1 (THCS Bình Dương)",
+                    submittedAt: "08:38 (Tiết 2 • THCS Bình Dương)",
+                    findings: {
+                        p1: "Về Chính trị: Tháng 1/1868, Thiên hoàng Minh Trị (Mutsuhito) xóa bỏ chế độ Mạc phủ cát cứ phong kiến, thành lập chính phủ mới do quý tộc tư sản hóa nắm quyền, thực hiện bình đẳng giữa các đẳng cấp. Năm 1889, Nhật Bản ban hành Hiến pháp lập chế độ quân chủ lập hiến, khẳng định quyền lực tối cao của Thiên hoàng.",
+                        p2: "Về Kinh tế: Nhà nước thống nhất tiền tệ (đồng Yên), thống nhất thị trường toàn quốc, xóa bỏ độc quyền ruộng đất phong kiến và cho phép tự do mua bán ruộng đất, tự do kinh doanh. Đẩy mạnh công nghiệp hóa, xây dựng mạng lưới đường sắt (tuyến đầu tiên Tokyo - Yokohama 1872), cầu cống, bưu điện và đóng tàu.",
+                        p3: "Về Quân sự: Bãi bỏ đặc quyền chiến đấu của tầng lớp võ sĩ Samurai, thực hiện chế độ nghĩa vụ quân sự bắt buộc toàn dân. Tổ chức lục quân theo mô hình kỉ luật thép của Phổ (Đức), hải quân theo mô hình Anh, đồng thời đóng mới chiến hạm và tự sản xuất vũ khí hiện đại.",
+                        p4: "Về Giáo dục: Xem giáo dục là chìa khóa tự cường; thi hành chính sách giáo dục bắt buộc bậc tiểu học cho toàn dân, đưa khoa học - kỹ thuật phương Tây vào giảng dạy, mời chuyên gia nước ngoài và cử hàng loạt thanh niên ưu tú sang Âu - Mỹ du học."
+                    },
+                    conclusion: "Cuộc Duy tân Minh Trị (1868) mang ý nghĩa như một cuộc cách mạng tư sản, giúp Nhật Bản thoát khỏi nguy cơ trở thành thuộc địa của phương Tây, vươn lên thành nước tư bản công nghiệp phát triển hùng mạnh duy nhất ở châu Á cuối thế kỉ XIX.",
+                    notes: "Nhóm thống nhất yếu tố then chốt nhất làm nên kỳ tích Minh Trị là chính sách coi trọng Con người và Giáo dục (triết lý 'Hòa hồn Dương tài' — giữ tinh thần Nhật Bản, tiếp thu khoa học kỹ thuật phương Tây). Nhờ đầu tư mạnh cho giáo dục bắt buộc và du học, Nhật Bản có đội ngũ nhân tài tự làm chủ công nghiệp, quân sự và thể chế."
+                },
+                4: {
+                    members: "Lý Nhật Minh (Trạm trưởng), Đặng Thùy Dương (Thư ký), Mai Anh Tuấn, Vũ Phương Thảo — Lớp 8A1 (THCS Bình Dương)",
+                    submittedAt: "08:40 (Tiết 2 • THCS Bình Dương)",
+                    findings: {
+                        p1: "Cuối thế kỉ XIX - đầu thế kỉ XX, quá trình tập trung sản xuất và tư bản diễn ra mạnh mẽ, hình thành các tập đoàn tài phiệt độc quyền khổng lồ gọi là Zaibatsu như Mitsui, Mitsubishi, Sumitomo, Yasuda... Các Zaibatsu nắm giữ ngân hàng, công nghiệp, đường sắt và chi phối sâu sắc chính sách đối nội, đối ngoại của nhà nước Nhật Bản.",
+                        p2: "Dựa vào mạng lưới 6 trung tâm công nghiệp lớn (Xáp-pô-rô, Tô-ki-ô, Ki-ô-tô, Ô-xa-ca, Ia-oa-ta, Ca-gô-si-ma), Nhật Bản tập trung phát triển thần tốc công nghiệp nặng và công nghiệp quân sự: khu liên hợp gang thép Ia-oa-ta, xưởng đóng tàu chiến bọc thép, sản xuất đại bác và đạn dược phục vụ chiến tranh xâm lược.",
+                        p3: "Quan sát Lược đồ Hình 14.5 (Tab 1), đế quốc Nhật liên tiếp phát động chiến tranh bành trướng: chiếm quần đảo Lưu Cầu (1872); thắng Trung Quốc (1894 - 1895) chiếm Đài Loan và Bành Hồ; thắng đế quốc Nga (1904 - 1905) chiếm bán đảo Liêu Đông, cảng Lữ Thuận và Nam đảo Xa-kha-lin; thôn tính toàn bộ bán đảo Triều Tiên (1910) và chiếm vùng Sơn Đông (1914)."
+                    },
+                    conclusion: "Nhật Bản bước vào giai đoạn đế quốc chủ nghĩa với đặc điểm nổi bật là 'Chủ nghĩa đế quốc phong kiến quân phiệt', kết hợp giữa quyền lực phong kiến của Thiên hoàng, giới quân phiệt hiếu chiến và các tập đoàn tài phiệt Zaibatsu nhằm bành trướng thuộc địa khắp Đông Á.",
+                    notes: "Điểm khác biệt căn bản của chủ nghĩa đế quốc Nhật Bản so với Âu - Mỹ là Nhật Bản tiến lên tư bản chủ nghĩa từ cải cách từ trên xuống (chưa xóa bỏ triệt để tàn tích phong kiến), do đó bộ máy nhà nước vẫn mang đậm tính quân phiệt võ sĩ đạo, gắn chặt quyền lợi của giới tài phiệt Zaibatsu với các cuộc chiến tranh xâm lược thuộc địa."
+                }
+            };
+
+            Object.keys(DEFAULT_STUDENT_WORK).forEach(id => {
+                const item = DEFAULT_STUDENT_WORK[id];
+                if (!localStorage.getItem(`members_group_${id}`)) {
+                    localStorage.setItem(`members_group_${id}`, item.members);
+                }
+                Object.keys(item.findings).forEach(k => {
+                    if (!localStorage.getItem(`finding_${id}_${k}`)) {
+                        localStorage.setItem(`finding_${id}_${k}`, item.findings[k]);
+                    }
+                });
+                if (!localStorage.getItem(`conclusion_${id}`)) {
+                    localStorage.setItem(`conclusion_${id}`, item.conclusion);
+                }
+                if (!localStorage.getItem(`notes_group_${id}`)) {
+                    localStorage.setItem(`notes_group_${id}`, item.notes);
+                }
+                if (!localStorage.getItem(`status_group_${id}`)) {
+                    localStorage.setItem(`status_group_${id}`, 'submitted');
+                    localStorage.setItem(`submitted_at_${id}`, item.submittedAt);
+                }
+            });
+
+            localStorage.setItem('student_work_seeded_v1', 'true');
+        }
+
         // Khởi động trang khi load xong
         window.addEventListener('DOMContentLoaded', () => {
+            initDefaultStudentWork();
             selectStation(1);
             initQuiz();
             setMapMode('china');
+            updateGlobalApprovalBadge();
         });
     </script>
 
