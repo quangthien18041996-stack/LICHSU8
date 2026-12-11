@@ -314,9 +314,11 @@
                 <div class="flex items-center space-x-3">
                     <img src="favicon.png" alt="Biểu trưng Lịch sử" class="w-10 h-10 object-contain drop-shadow-md shrink-0">
                     <div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <span class="bg-gradient-to-r from-red-700 to-rose-700 text-white text-[10px] uppercase font-bold px-2 py-0.5 rounded shadow-sm tracking-wider">Hội thi Dạy học Số & STEM TP.HCM</span>
                             <span class="text-xs text-slate-300 hidden sm:inline">Năm học 2026 - 2027</span>
+                            <span class="text-slate-600 hidden md:inline">•</span>
+                            <span class="text-[11px] text-amber-200/90 hidden md:inline font-medium"><i class="fa-solid fa-chalkboard-user text-amber-400 mr-1"></i>GV: Thượng Thị Trúc Phương • Trường THCS Bình Dương</span>
                         </div>
                         <h1 class="text-sm md:text-base font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-100 bg-clip-text text-transparent font-serif tracking-wide mt-0.5">
                             LỊCH SỬ 8 - BÀI 14: TRUNG QUỐC VÀ NHẬT BẢN (NỬA SAU TK XIX - ĐẦU TK XX)
@@ -1140,7 +1142,7 @@
             <div class="bg-gradient-to-r from-stone-900 via-stone-800 to-amber-950 p-5 rounded-2xl border-2 border-amber-600/60 shadow-xl text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div class="space-y-1">
                     <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-red-700/80 text-white font-bold text-[10px] uppercase tracking-wider border border-red-500/50">
-                        <i class="fa-solid fa-scale-balanced text-amber-300"></i> HỘI ĐỒNG THẨM ĐỊNH HỌC LIỆU SỐ & STEM • NĂM HỌC 2026 - 2027
+                        <i class="fa-solid fa-scale-balanced text-amber-300"></i> BÀN THẨM ĐỊNH GIÁO VIÊN • CÔ THƯỢNG THỊ TRÚC PHƯƠNG (THCS BÌNH DƯƠNG)
                     </div>
                     <h2 class="text-lg sm:text-2xl font-bold font-serif text-amber-400 flex items-center gap-2">
                         <i class="fa-solid fa-stamp text-red-500"></i> Không Gian Kiểm Duyệt & Đóng Dấu Thẩm Định Poster
@@ -1204,13 +1206,22 @@
 
     <!-- FOOTER -->
     <footer class="bg-[#121824] border-t border-amber-500/40 text-stone-400 text-xs py-5 mt-10">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-            <div>
-                <span class="font-bold text-amber-200">Sản phẩm tham dự Hội thi Thiết kế Chủ đề Dạy học Số & STEM cấp Thành phố</span>
-                <p class="text-[11px] text-stone-400">Chương trình GDPT 2018 • Môn Lịch sử 8 (SGK Kết nối tri thức với cuộc sống)</p>
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+            <div class="space-y-1">
+                <span class="font-bold text-amber-200 block">Sản phẩm tham dự Hội thi Thiết kế Chủ đề Dạy học Số & STEM cấp Thành phố (Năm học 2026 - 2027)</span>
+                <p class="text-[11px] text-stone-300">
+                    <i class="fa-solid fa-chalkboard-user text-amber-400 mr-1"></i>
+                    <strong>Giáo viên:</strong> Thượng Thị Trúc Phương (1993 • 10 năm công tác) • <strong>Trường THCS Bình Dương</strong>
+                </p>
+                <p class="text-[11px] text-stone-400">
+                    <i class="fa-solid fa-phone text-amber-400/80 mr-1"></i>0384311600 •
+                    <i class="fa-solid fa-envelope text-amber-400/80 mx-1"></i>phuongtttpc@tu.sgdbinhduong.edu.vn •
+                    <i class="fa-solid fa-globe text-amber-400/80 mx-1"></i><a href="https://lichsu8.vercel.app/" target="_blank" class="text-amber-300 hover:underline">https://lichsu8.vercel.app/</a>
+                </p>
             </div>
-            <div class="text-[11px] text-stone-400">
-                Bảo tồn toàn vẹn chủ quyền biển đảo Tổ quốc: Hoàng Sa & Trường Sa là của Việt Nam! 🇻🇳
+            <div class="text-[11px] text-stone-400 space-y-1 md:text-right">
+                <p>Chương trình GDPT 2018 • Môn Lịch sử 8 (SGK Kết nối tri thức với cuộc sống)</p>
+                <p class="text-amber-200/90 font-medium">Bảo tồn toàn vẹn chủ quyền biển đảo Tổ quốc: Hoàng Sa & Trường Sa là của Việt Nam! 🇻🇳</p>
             </div>
         </div>
     </footer>
@@ -3218,7 +3229,7 @@
                     <div class="p-3 bg-amber-100/70 border border-amber-300 rounded-xl text-center shrink-0 min-w-[200px]">
                         <span class="text-[10px] font-bold text-amber-800 uppercase block">ĐƠN VỊ THỰC HIỆN</span>
                         <span class="text-sm font-black text-stone-900 font-serif">${data.name}</span>
-                        <span class="text-[10px] text-stone-600 block mt-0.5">${savedMembers ? `Thành viên: ${savedMembers}` : 'Lớp 8 • Trường THCS TP.HCM'}</span>
+                        <span class="text-[10px] text-stone-600 block mt-0.5">${savedMembers ? `Thành viên: ${savedMembers}` : 'Lớp 8 • Trường THCS Bình Dương'}</span>
                     </div>
                 </div>
 
@@ -3286,13 +3297,13 @@
                 <div class="mt-8 pt-5 border-t-2 border-amber-600/40 flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div class="max-w-md text-xs text-stone-600 leading-relaxed">
                         <div class="flex items-center gap-2 mb-1">
-                            <span class="font-bold text-amber-950 uppercase text-[11px]">Ý kiến thẩm định của Giáo viên Lịch sử:</span>
+                            <span class="font-bold text-amber-950 uppercase text-[11px]">Ý kiến thẩm định của Giáo viên (Cô Thượng Thị Trúc Phương - THCS Bình Dương):</span>
                             ${isApproved ? `<span class="px-2 py-0.5 rounded bg-emerald-700 text-white font-bold text-[9px] uppercase">${rubricLabels[rubricScore] || 'Mức 4: Xuất sắc'}</span>` : '<span class="px-2 py-0.5 rounded bg-stone-300 text-stone-700 font-bold text-[9px]">Chưa Thẩm Định</span>'}
                         </div>
                         <p class="italic text-stone-700 bg-white/70 p-2.5 rounded-lg border border-stone-200">
                             ${isApproved ? `"${teacherComment}"` : '"Hồ sơ đang trong quy trình nghiên cứu tại Trạm điều tra. Học sinh vui lòng bấm nút Gửi Bài để Giáo viên kiểm duyệt và đóng dấu phê duyệt tại Bàn Thẩm Định (Tab 5)."'}
                         </p>
-                        ${isApproved && approvedAt ? `<span class="text-[10px] text-stone-400 block mt-1">* Thời điểm phê chuẩn: ${approvedAt}</span>` : ''}
+                        ${isApproved && approvedAt ? `<span class="text-[10px] text-stone-500 block mt-1">* Thời điểm phê chuẩn: ${approvedAt} • GV thẩm định: Thượng Thị Trúc Phương (Trường THCS Bình Dương)</span>` : ''}
                     </div>
 
                     <!-- Con dấu sáp đỏ: Có sự khác biệt rõ rệt giữa ĐÃ DUYỆT và CHƯA DUYỆT -->
